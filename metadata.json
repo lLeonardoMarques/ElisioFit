@@ -1,0 +1,6 @@
+{
+  "name": "ElisioFitness",
+  "description": "Plataforma completa da Academia ElisioFitness com gestão de alunos Gympass/Wellhub, área de treinos e vitrine de produtos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

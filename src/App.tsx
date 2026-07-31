@@ -1,0 +1,137 @@
+import React, { useState } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { HomeView } from './components/HomeView';
+import { GymGallerySlider } from './components/GymGallerySlider';
+import { ProductVitrine } from './components/ProductVitrine';
+import { StudentWorkoutArea } from './components/StudentWorkoutArea';
+import { AdminDashboard } from './components/AdminDashboard';
+import { LoginModal } from './components/LoginModal';
+import { CartDrawer } from './components/CartDrawer';
+import { VitrineImageGuideModal } from './components/VitrineImageGuideModal';
+
+type Tab = 'inicio' | 'galeria' | 'vitrine' | 'treinos' | 'admin';
+
+const VALID_TABS: Tab[] = ['inicio', 'galeria', 'vitrine', 'treinos', 'admin'];
+
+function getInitialTab(): Tab {
+  if (typeof window !== 'undefined') {
+    const hash = window.location.hash.replace('#', '') as Tab;
+    if (VALID_TABS.includes(hash)) {
+      return hash;
+    }
+    const saved = localStorage.getItem('elisiofitness_active_tab') as Tab;
+    if (saved && VALID_TABS.includes(saved)) {
+      return saved;
+    }
+  }
+  return 'inicio';
+}
+
+function AppContent() {
+  const [activeTab, setActiveTabState] = useState<Tab>(getInitialTab);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+  const { userRole } = useAuth();
+
+  const setActiveTab = (tab: Tab) => {
+    setActiveTabState(tab);
+    if (typeof window !== 'undefined') {
+      window.location.hash = tab;
+      localStorage.setItem('elisiofitness_active_tab', tab);
+    }
+  };
+
+  React.useEffect(() => {
+    if (userRole === 'admin' && activeTab === 'treinos') {
+      setActiveTab('admin');
+    } else if (userRole !== 'admin' && activeTab === 'admin') {
+      setActiveTab('treinos');
+    }
+  }, [userRole, activeTab]);
+
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const currentHash = window.location.hash.replace('#', '') as Tab;
+      if (!VALID_TABS.includes(currentHash)) {
+        window.location.hash = activeTab;
+      }
+      localStorage.setItem('elisiofitness_active_tab', activeTab);
+    }
+
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '') as Tab;
+      if (VALID_TABS.includes(hash)) {
+        setActiveTabState(hash);
+        localStorage.setItem('elisiofitness_active_tab', hash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [activeTab]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors font-sans selection:bg-red-600 selection:text-white">
+      {/* Navbar Header */}
+      <Header
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        openLoginModal={() => setIsLoginOpen(true)}
+        openCartDrawer={() => setIsCartOpen(true)}
+      />
+
+      {/* Main Tab Content */}
+      <main className="flex-1">
+        {activeTab === 'inicio' && (
+          <HomeView
+            setActiveTab={setActiveTab}
+            openLoginModal={() => setIsLoginOpen(true)}
+          />
+        )}
+
+        {activeTab === 'galeria' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <GymGallerySlider />
+          </div>
+        )}
+
+        {activeTab === 'vitrine' && (
+          <ProductVitrine
+            openCartDrawer={() => setIsCartOpen(true)}
+            openGuideModal={() => setIsGuideOpen(true)}
+          />
+        )}
+
+        {activeTab === 'treinos' && (
+          <StudentWorkoutArea />
+        )}
+
+        {activeTab === 'admin' && (
+          <AdminDashboard openGuideModal={() => setIsGuideOpen(true)} />
+        )}
+      </main>
+
+      {/* Footer */}
+      <Footer setActiveTab={setActiveTab} />
+
+      {/* Overlays / Modals */}
+      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <VitrineImageGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
