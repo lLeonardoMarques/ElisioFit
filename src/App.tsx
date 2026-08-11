@@ -11,6 +11,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { LoginModal } from './components/LoginModal';
 import { CartDrawer } from './components/CartDrawer';
 import { VitrineImageGuideModal } from './components/VitrineImageGuideModal';
+import { PresentationModal } from './components/PresentationModal';
 
 type Tab = 'inicio' | 'galeria' | 'vitrine' | 'treinos' | 'admin';
 
@@ -36,8 +37,9 @@ function AppContent() {
   const [loginMode, setLoginMode] = useState<'login' | 'register'>('login');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [isPresentationOpen, setIsPresentationOpen] = useState(false);
 
-  const { currentUser, userRole, isFirstAccessOfDay, dismissFirstAccessBanner } = useAuth();
+  const { currentUser, userRole } = useAuth();
 
   const handleOpenLoginModal = (mode: 'login' | 'register' = 'login') => {
     setLoginMode(mode);
@@ -95,36 +97,8 @@ function AppContent() {
         setActiveTab={setActiveTab}
         openLoginModal={handleOpenLoginModal}
         openCartDrawer={() => setIsCartOpen(true)}
+        openPresentationModal={() => setIsPresentationOpen(true)}
       />
-
-      {/* Banner de Primeiro Acesso do Dia */}
-      {isFirstAccessOfDay && !currentUser && (
-        <div className="bg-gradient-to-r from-red-950 via-zinc-900 to-zinc-950 text-white border-b border-red-600/30 px-4 py-3 shadow-md animate-in fade-in slide-in-from-top duration-300">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm font-medium">
-            <div className="flex items-center gap-2 text-center sm:text-left">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-              <span>
-                <strong className="font-extrabold text-red-400">Primeiro acesso do dia:</strong> Nenhum usuário conectado por padrão. Faça login ou crie sua conta para acessar os treinos.
-              </span>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => handleOpenLoginModal('login')}
-                className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white font-black text-xs rounded-lg uppercase tracking-wider transition-all shadow-xs"
-              >
-                Entrar
-              </button>
-              <button
-                onClick={dismissFirstAccessBanner}
-                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs rounded-lg transition-colors font-bold"
-                title="Fechar aviso"
-              >
-                Entendido
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Tab Content */}
       <main className="flex-1">
@@ -132,6 +106,7 @@ function AppContent() {
           <HomeView
             setActiveTab={setActiveTab}
             openLoginModal={handleOpenLoginModal}
+            openPresentationModal={() => setIsPresentationOpen(true)}
           />
         )}
 
@@ -164,6 +139,11 @@ function AppContent() {
       <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} initialMode={loginMode} />
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <VitrineImageGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
+      <PresentationModal
+        isOpen={isPresentationOpen}
+        onClose={() => setIsPresentationOpen(false)}
+        onSelectPlan={handleOpenLoginModal}
+      />
     </div>
   );
 }

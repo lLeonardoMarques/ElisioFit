@@ -1,14 +1,15 @@
 import React from 'react';
 import { GymGallerySlider } from './GymGallerySlider';
-import { Dumbbell, ShieldCheck, QrCode, ShoppingBag, Flame, Check, Star, ArrowRight, Award, Zap } from 'lucide-react';
+import { Dumbbell, ShieldCheck, QrCode, ShoppingBag, Flame, Check, Star, ArrowRight, Award, Zap, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface HomeViewProps {
   setActiveTab: (tab: 'inicio' | 'galeria' | 'vitrine' | 'treinos' | 'admin') => void;
   openLoginModal: (mode?: 'login' | 'register') => void;
+  openPresentationModal: () => void;
 }
 
-export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal }) => {
+export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal, openPresentationModal }) => {
   const { currentUser } = useAuth();
 
   const handleAccessWorkout = () => {
@@ -38,18 +39,28 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
               Na <strong>ElisioFitness</strong> você encontra equipamentos profissionais de alta tecnologia, ambiente climatizado, suporte especializado e a comodidade do <strong>Wellhub / Gympass</strong>.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            {/* Main Action Buttons */}
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button
+                onClick={openPresentationModal}
+                className="w-full sm:w-auto bg-gradient-to-r from-amber-500 via-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-black px-7 py-4 rounded-2xl uppercase text-xs tracking-wider shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer border border-amber-400"
+              >
+                <Sparkles className="w-4 h-4 text-black" />
+                Valor do Projeto (Academia Elisio)
+              </button>
+
               <button
                 onClick={handleAccessWorkout}
-                className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-black px-8 py-4 rounded-2xl uppercase text-xs tracking-wider shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-transform active:scale-95"
+                className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-black px-7 py-4 rounded-2xl uppercase text-xs tracking-wider shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
-                <Dumbbell className="w-4 h-4" /> Acessar Meus Treinos
+                <Dumbbell className="w-4 h-4" /> Meus Treinos
               </button>
+
               <button
                 onClick={() => setActiveTab('vitrine')}
-                className="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-white font-black px-8 py-4 rounded-2xl uppercase text-xs tracking-wider border border-zinc-700 flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-white font-black px-6 py-4 rounded-2xl uppercase text-xs tracking-wider border border-zinc-700 flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4 text-red-500" /> Vitrine de Produtos
+                <ShoppingBag className="w-4 h-4 text-red-500" /> Vitrine
               </button>
             </div>
 
@@ -77,9 +88,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
                 </div>
                 <button
                   onClick={() => setActiveTab('galeria')}
-                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-black px-3.5 py-2 rounded-xl uppercase flex items-center gap-1"
+                  className="bg-red-600 hover:bg-red-700 text-white text-xs font-black px-3.5 py-2 rounded-xl uppercase flex items-center gap-1 cursor-pointer"
                 >
-                  Ver 13 Fotos <ArrowRight className="w-3.5 h-3.5" />
+                  Ver Fotos <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

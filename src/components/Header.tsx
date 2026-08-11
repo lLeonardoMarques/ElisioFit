@@ -26,6 +26,7 @@ interface HeaderProps {
   setActiveTab: (tab: 'inicio' | 'galeria' | 'vitrine' | 'treinos' | 'admin') => void;
   openLoginModal: (mode?: 'login' | 'register') => void;
   openCartDrawer: () => void;
+  openPresentationModal: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -33,21 +34,12 @@ export const Header: React.FC<HeaderProps> = ({
   setActiveTab,
   openLoginModal,
   openCartDrawer,
+  openPresentationModal,
 }) => {
   const { theme, toggleTheme } = useTheme();
   const { currentUser, userRole, logout, cartCount } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleDownloadServer = async () => {
-    setIsDownloading(true);
-    try {
-      await downloadBackendServerZip();
-    } finally {
-      setTimeout(() => setIsDownloading(false), 1000);
-    }
-  };
 
   const getRoleBadge = () => {
     switch (userRole) {
@@ -168,15 +160,14 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right Action Controls */}
         <div className="flex items-center gap-2.5">
 
-          {/* Download Backend Server Button */}
+          {/* Apresentação do Projeto para a Academia Elisio */}
           <button
-            onClick={handleDownloadServer}
-            disabled={isDownloading}
-            className="hidden xl:flex items-center gap-2 bg-zinc-900 dark:bg-zinc-900 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-black uppercase border border-zinc-800 dark:border-zinc-800 transition-all shadow-sm shrink-0 group cursor-pointer"
-            title="Baixar Servidor Backend Node.js + Express + MongoDB (.zip)"
+            onClick={openPresentationModal}
+            className="hidden sm:flex items-center gap-1.5 bg-gradient-to-r from-amber-500 via-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-black px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 transition-all active:scale-95 cursor-pointer shrink-0 border border-amber-400/50"
+            title="Apresentação Oficial do Sistema & Valor do Projeto para a Academia Elisio"
           >
-            <Download className="w-4 h-4 text-emerald-400 group-hover:text-white transition-colors" />
-            <span>{isDownloading ? 'Baixando...' : 'Baixar Servidor'}</span>
+            <Sparkles className="w-4 h-4 text-black animate-spin" style={{ animationDuration: '6s' }} />
+            <span>Valor do Projeto</span>
           </button>
 
           {/* Theme Toggle Button */}
@@ -458,11 +449,14 @@ export const Header: React.FC<HeaderProps> = ({
             )}
 
             <button
-              onClick={handleDownloadServer}
-              className="w-full bg-zinc-900 dark:bg-zinc-900 text-emerald-400 py-2.5 rounded-xl font-extrabold uppercase text-xs flex items-center justify-center gap-2 border border-zinc-800"
+              onClick={() => {
+                openPresentationModal();
+                setMobileMenuOpen(false);
+              }}
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-black py-3 rounded-xl font-black uppercase text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
-              <Download className="w-4 h-4" />
-              Baixar Servidor Backend (.zip)
+              <Sparkles className="w-4 h-4 text-black" />
+              Apresentação & Valor do Projeto
             </button>
           </div>
         </div>
