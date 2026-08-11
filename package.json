@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "npm run build && Copy-Item -Path 'dist\\*' -Destination '.' -Recurse -Force && git add . && git commit -m 'Deploy: Build com API do Render' && git push origin main"
   },
   "dependencies": {
     "file-saver": "^2.0.5",
