@@ -13,7 +13,7 @@ interface AuthContextType {
     pass: string, 
     role: UserRole, 
     planName?: string,
-    phone?: string  // 🔥 NOVO PARÂMETRO
+    phone?: string
   ) => Promise<{ success: boolean; message: string; user?: User }>;
   loginUser: (email: string, pass: string) => Promise<{ success: boolean; message: string; user?: User }>;
   logout: () => void;
@@ -120,7 +120,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           planName: u.planName,
           matriculaNumber: u.matriculaNumber,
           gympassId: u.gympassId,
-          phone: u.phone || '',  // 🔥 NOVO: phone
+          phone: u.phone || '',
           joinedDate: u.joinedDate || new Date().toISOString().split('T')[0],
           status: u.status || 'ativo'
         }));
@@ -161,7 +161,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (result.success && result.workouts && result.workouts.length > 0) {
         setUserWorkouts((prev) => ({
           ...prev,
-          [userId]: result.workouts
+          [userId]: result.workouts || [] // 🔥 CORRIGIDO: Garante que nunca seja undefined
         }));
         console.log('✅ Treinos sincronizados do servidor para:', userId);
       }
@@ -170,14 +170,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // 🔥 REGISTER USER MODIFICADO - AGORA COM PHONE
   const registerUser = async (
     name: string, 
     email: string, 
     pass: string, 
     role: UserRole, 
     planName?: string,
-    phone?: string  // 🔥 NOVO PARÂMETRO
+    phone?: string
   ) => {
     try {
       const result: ApiResponse = await api.auth.register({
@@ -186,7 +185,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         password: pass,
         role,
         planName: planName || (role === 'student_gympass' ? 'Wellhub Gold' : 'Plano Direto Musculação'),
-        phone: phone || ''  // 🔥 ENVIA O TELEFONE
+        phone: phone || ''
       });
 
       if (!result.success) {
@@ -205,7 +204,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         planName: result.user.planName || planName || 'Plano Direto Musculação',
         matriculaNumber: result.user.matriculaNumber || `EF-${Math.floor(1000 + Math.random() * 9000)}`,
         gympassId: result.user.gympassId,
-        phone: result.user.phone || phone || '',  // 🔥 SALVA O TELEFONE
+        phone: result.user.phone || phone || '',
         joinedDate: new Date().toISOString().split('T')[0],
         status: result.user.status || 'ativo'
       };
@@ -236,7 +235,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         role,
         planName: planName || (role === 'student_gympass' ? 'Wellhub Gold' : 'Plano VIP Direto'),
         matriculaNumber: `EF-${Math.floor(1000 + Math.random() * 9000)}`,
-        phone: phone || '',  // 🔥 SALVA O TELEFONE NO OFFLINE
+        phone: phone || '',
         joinedDate: new Date().toISOString().split('T')[0],
         status: 'ativo'
       };
@@ -279,7 +278,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         planName: result.user.planName,
         matriculaNumber: result.user.matriculaNumber,
         gympassId: result.user.gympassId,
-        phone: result.user.phone || '',  // 🔥 CARREGA O TELEFONE
+        phone: result.user.phone || '',
         joinedDate: result.user.joinedDate || new Date().toISOString().split('T')[0],
         status: result.user.status || 'ativo'
       };

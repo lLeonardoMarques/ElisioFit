@@ -166,13 +166,13 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </button>
 
-          {/* Login / User Profile Button */}
+          {/* Login / User Profile Button - CORRIGIDO */}
           <button
             onClick={openLoginModal}
             className="hidden sm:flex items-center gap-2.5 p-2 pr-3.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:bg-red-600 dark:hover:bg-red-600 dark:hover:text-white transition-all shadow-md group"
           >
-            {currentUser?.avatar ? (
-              <img src={currentUser.avatar} alt={currentUser.name} className="w-7 h-7 rounded-lg object-cover ring-2 ring-red-500" />
+            {currentUser?.profileImage ? (  // ← MUDOU DE avatar PARA profileImage
+              <img src={currentUser.profileImage} alt={currentUser.name} className="w-7 h-7 rounded-lg object-cover ring-2 ring-red-500" />
             ) : (
               <div className="w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold text-xs">
                 <User className="w-4 h-4" />
@@ -265,4 +265,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-

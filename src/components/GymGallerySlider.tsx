@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GYM_IMAGES } from '../data/gymImages';
 import { Camera, ChevronLeft, ChevronRight, Maximize2, X, Play, Pause } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export const GymGallerySlider: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
