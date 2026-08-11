@@ -7,13 +7,14 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  avatar?: string;
+  profileImage?: string;
   planName?: string;
   matriculaNumber?: string;
   gympassId?: string;
-  phone?: string;  // 🔥 ADICIONE ESTA LINHA
+  phone?: string;
   joinedDate?: string;
   status?: 'ativo' | 'inativo' | 'suspenso' | 'pendente';
-  profileImage?: string;
   birthDate?: string;
   lastLogin?: string;
 }

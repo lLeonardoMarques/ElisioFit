@@ -11,10 +11,18 @@ import {
   CheckCircle, 
   RefreshCw, 
   Plus, 
-  Minus 
+  Minus,
+  LogIn,
+  UserPlus,
+  ShieldAlert,
+  Sparkles
 } from 'lucide-react';
 
-export const StudentWorkoutArea: React.FC = () => {
+interface StudentWorkoutAreaProps {
+  openLoginModal?: (mode?: 'login' | 'register') => void;
+}
+
+export const StudentWorkoutArea: React.FC<StudentWorkoutAreaProps> = ({ openLoginModal }) => {
   const { currentUser, getUserWorkouts } = useAuth();
   const userId = currentUser?.id || 'admin-master-1';
   
@@ -199,6 +207,47 @@ export const StudentWorkoutArea: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {/* Banner para visitantes sem login */}
+      {!currentUser && (
+        <div className="bg-gradient-to-r from-red-950/90 via-zinc-900 to-amber-950/90 border border-red-800/60 rounded-3xl p-5 md:p-6 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black shrink-0 shadow-lg shadow-red-600/40">
+              <ShieldAlert className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-black text-sm md:text-base uppercase tracking-tight">
+                  Área do Aluno (Modo Visitante)
+                </h3>
+                <span className="bg-amber-500 text-black text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
+                  Demonstração
+                </span>
+              </div>
+              <p className="text-xs text-zinc-300 mt-1">
+                Acesse sua conta ou crie um cadastro gratuito para salvar seus pesos, séries concluídas e ficha personalizada.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 w-full md:w-auto">
+            <button
+              onClick={() => openLoginModal?.('login')}
+              className="flex-1 md:flex-initial bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 border border-zinc-700 transition-all"
+            >
+              <LogIn className="w-4 h-4 text-red-500" />
+              Entrar
+            </button>
+            <button
+              onClick={() => openLoginModal?.('register')}
+              className="flex-1 md:flex-initial bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-xs font-black uppercase flex items-center justify-center gap-1.5 shadow-md shadow-red-600/30 transition-all"
+            >
+              <UserPlus className="w-4 h-4" />
+              Cadastrar-se
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header do Aluno */}
       <div className="bg-gradient-to-r from-zinc-900 via-zinc-900 to-red-950 text-white rounded-3xl p-6 md:p-8 border border-zinc-800 shadow-2xl relative overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>

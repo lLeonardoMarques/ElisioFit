@@ -1,13 +1,23 @@
 import React from 'react';
 import { GymGallerySlider } from './GymGallerySlider';
 import { Dumbbell, ShieldCheck, QrCode, ShoppingBag, Flame, Check, Star, ArrowRight, Award, Zap } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 interface HomeViewProps {
   setActiveTab: (tab: 'inicio' | 'galeria' | 'vitrine' | 'treinos' | 'admin') => void;
-  openLoginModal: () => void;
+  openLoginModal: (mode?: 'login' | 'register') => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal }) => {
+  const { currentUser } = useAuth();
+
+  const handleAccessWorkout = () => {
+    if (!currentUser) {
+      openLoginModal('login');
+    } else {
+      setActiveTab('treinos');
+    }
+  };
   return (
     <div className="space-y-16 py-6">
       {/* Hero Section */}
@@ -30,7 +40,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <button
-                onClick={() => setActiveTab('treinos')}
+                onClick={handleAccessWorkout}
                 className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-black px-8 py-4 rounded-2xl uppercase text-xs tracking-wider shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-transform active:scale-95"
               >
                 <Dumbbell className="w-4 h-4" /> Acessar Meus Treinos
@@ -163,7 +173,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
               </ul>
             </div>
             <button
-              onClick={openLoginModal}
+              onClick={() => openLoginModal('register')}
               className="w-full bg-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 text-white font-black py-3 rounded-xl uppercase text-xs"
             >
               Matricular-se
@@ -189,7 +199,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
               </ul>
             </div>
             <button
-              onClick={openLoginModal}
+              onClick={() => openLoginModal('register')}
               className="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3.5 rounded-xl uppercase text-xs shadow-lg shadow-red-600/30"
             >
               Quero o Plano VIP
@@ -210,7 +220,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ setActiveTab, openLoginModal
               </ul>
             </div>
             <button
-              onClick={openLoginModal}
+              onClick={() => openLoginModal('register')}
               className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl uppercase text-xs shadow-lg shadow-emerald-600/20"
             >
               Validar Check-in

@@ -407,7 +407,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ openGuideModal }
 
   // Limpar categoria atual
   const clearCurrentCategory = () => {
-    if (!window.confirm(`Tem certeza que deseja apagar os exercícios do Treino ${activeCategory}?`)) return;
     setEditingRoutines((prev) =>
       prev.map((r) => (r.category === activeCategory ? { ...r, exercises: [] } : r))
     );

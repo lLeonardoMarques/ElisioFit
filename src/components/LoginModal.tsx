@@ -6,11 +6,19 @@ import { X, User, Lock, Mail, CheckCircle, UserPlus, LogIn, AlertCircle, Phone }
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialMode?: 'login' | 'register';
 }
 
-export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
+export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose, initialMode = 'login' }) => {
   const { currentUser, loginUser, registerUser, logout, loading } = useAuth();
-  const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
+  const [activeTab, setActiveTab] = useState<'login' | 'register'>(initialMode);
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialMode);
+      setMessage(null);
+    }
+  }, [isOpen, initialMode]);
 
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');

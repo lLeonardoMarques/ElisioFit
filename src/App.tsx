@@ -33,10 +33,16 @@ function getInitialTab(): Tab {
 function AppContent() {
   const [activeTab, setActiveTabState] = useState<Tab>(getInitialTab);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [loginMode, setLoginMode] = useState<'login' | 'register'>('login');
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
-  const { userRole } = useAuth();
+  const { currentUser, userRole, isFirstAccessOfDay, dismissFirstAccessBanner } = useAuth();
+
+  const handleOpenLoginModal = (mode: 'login' | 'register' = 'login') => {
+    setLoginMode(mode);
+    setIsLoginOpen(true);
+  };
 
   const setActiveTab = (tab: Tab) => {
     setActiveTabState(tab);
@@ -46,13 +52,20 @@ function AppContent() {
     }
   };
 
+  // Protect student and admin routes when not logged in
   React.useEffect(() => {
-    if (userRole === 'admin' && activeTab === 'treinos') {
-      setActiveTab('admin');
-    } else if (userRole !== 'admin' && activeTab === 'admin') {
-      setActiveTab('treinos');
+    if (!currentUser) {
+      if (activeTab === 'treinos' || activeTab === 'admin') {
+        setActiveTab('inicio');
+      }
+    } else {
+      if (userRole === 'admin' && activeTab === 'treinos') {
+        setActiveTab('admin');
+      } else if (userRole !== 'admin' && activeTab === 'admin') {
+        setActiveTab('treinos');
+      }
     }
-  }, [userRole, activeTab]);
+  }, [currentUser, userRole, activeTab]);
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -80,16 +93,45 @@ function AppContent() {
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        openLoginModal={() => setIsLoginOpen(true)}
+        openLoginModal={handleOpenLoginModal}
         openCartDrawer={() => setIsCartOpen(true)}
       />
+
+      {/* Banner de Primeiro Acesso do Dia */}
+      {isFirstAccessOfDay && !currentUser && (
+        <div className="bg-gradient-to-r from-red-950 via-zinc-900 to-zinc-950 text-white border-b border-red-600/30 px-4 py-3 shadow-md animate-in fade-in slide-in-from-top duration-300">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-sm font-medium">
+            <div className="flex items-center gap-2 text-center sm:text-left">
+              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+              <span>
+                <strong className="font-extrabold text-red-400">Primeiro acesso do dia:</strong> Nenhum usuário conectado por padrão. Faça login ou crie sua conta para acessar os treinos.
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => handleOpenLoginModal('login')}
+                className="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white font-black text-xs rounded-lg uppercase tracking-wider transition-all shadow-xs"
+              >
+                Entrar
+              </button>
+              <button
+                onClick={dismissFirstAccessBanner}
+                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs rounded-lg transition-colors font-bold"
+                title="Fechar aviso"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Tab Content */}
       <main className="flex-1">
         {activeTab === 'inicio' && (
           <HomeView
             setActiveTab={setActiveTab}
-            openLoginModal={() => setIsLoginOpen(true)}
+            openLoginModal={handleOpenLoginModal}
           />
         )}
 
@@ -107,7 +149,7 @@ function AppContent() {
         )}
 
         {activeTab === 'treinos' && (
-          <StudentWorkoutArea />
+          <StudentWorkoutArea openLoginModal={handleOpenLoginModal} />
         )}
 
         {activeTab === 'admin' && (
@@ -119,7 +161,7 @@ function AppContent() {
       <Footer setActiveTab={setActiveTab} />
 
       {/* Overlays / Modals */}
-      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} initialMode={loginMode} />
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
       <VitrineImageGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
     </div>

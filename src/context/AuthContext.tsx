@@ -7,6 +7,8 @@ interface AuthContextType {
   currentUser: User | null;
   userRole: UserRole;
   registeredUsers: User[];
+  isFirstAccessOfDay: boolean;
+  dismissFirstAccessBanner: () => void;
   registerUser: (
     name: string, 
     email: string, 
@@ -60,13 +62,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return [DEFAULT_ADMIN];
   });
 
-  const [currentUser, setCurrentUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('elisiofitness_current_user');
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* ignore */ }
+  // Controle de identificação de Primeiro Acesso do Dia
+  const [isFirstAccessOfDay, setIsFirstAccessOfDay] = useState<boolean>(() => {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const lastAccess = localStorage.getItem('elisiofitness_last_access_date');
+      return lastAccess !== today;
+    } catch (e) {
+      return true;
     }
-    return DEFAULT_ADMIN;
   });
+
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const lastAccess = localStorage.getItem('elisiofitness_last_access_date');
+
+      // 🔥 REQUISITO CRÍTICO: No primeiro acesso do dia, NUNCA exibir nenhum usuário logado a princípio
+      if (lastAccess !== today) {
+        localStorage.setItem('elisiofitness_last_access_date', today);
+        localStorage.removeItem('elisiofitness_current_user');
+        return null;
+      }
+
+      const saved = localStorage.getItem('elisiofitness_current_user');
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    return null;
+  });
+
+  const dismissFirstAccessBanner = () => {
+    setIsFirstAccessOfDay(false);
+  };
 
   const [cart, setCart] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('elisiofitness_cart');
@@ -385,6 +416,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         currentUser,
         userRole,
         registeredUsers,
+        isFirstAccessOfDay,
+        dismissFirstAccessBanner,
         registerUser,
         loginUser,
         logout,
