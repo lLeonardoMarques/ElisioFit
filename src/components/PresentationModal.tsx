@@ -38,14 +38,14 @@ export const PresentationModal: React.FC<PresentationModalProps> = ({
       icon: Smartphone,
       title: '1. Área do Aluno Digital (Fichas A, B, C no Celular)',
       description:
-        'Substitua fichas de papel rasgadas e perdidas por um aplicativo web rápido. O aluno visualiza exercícios, séries, cargas recomendadas e executa o treino com independência.',
+        'Opção de exibir treinos pela area de membros ou talvez substituir por dicas de alimentação e ou suplementação.',
       impact: 'Aumento direto na retenção e fidelização de alunos',
     },
     {
       icon: QrCode,
       title: '2. Automação de Check-ins Wellhub / Gympass',
       description:
-        'Painel dedicado para validação instantânea de tokens e aprovações de parceiros corporativos na recepção sem filas ou erros de digitação.',
+        'Controle de alunos e financeiro, simplificando o controle de valores.',
       impact: 'Agilidade no atendimento e fim de perda de repasses',
     },
     {
@@ -106,10 +106,11 @@ export const PresentationModal: React.FC<PresentationModalProps> = ({
             <Award className="w-8 h-8 text-amber-500 shrink-0 mt-1" />
             <div>
               <h3 className="font-extrabold text-sm md:text-base uppercase tracking-wide">
-                Por Que a Academia Elisio Deve Adquirir Este Software?
+                Por Que a Academia Elisio Deve Adquirir Este Site?
               </h3>
-              <p className="text-xs md:text-sm mt-1 opacity-90 leading-relaxed">
-                Este projeto foi desenvolvido focado no modelo de negócios da <strong>Academia Elisio</strong>. Ele unifica o portal do aluno no celular, a esteira de atendimento com Wellhub e a loja de suplementos em uma única plataforma rápida e sem mensalidades abusivas de terceiros.
+              <p className="text-xs md:text-sm mt-1 opacity-90 leading-relaxed">                
+                Atualmente, contamos com um site institucional simples, mas que já cumpre um papel fundamental: garantir a presença digital da nossa academia e servir como porta de entrada para novas vendas online. Apesar da simplicidade, ele já nos permite estar visíveis na internet e começar a construir uma relação digital com os alunos.
+                No momento, utilizamos uma plataforma de publicação gratuita, que atende bem à fase inicial, mas que possui limitações em recursos, personalização e escalabilidade. Por isso, estamos abertos a sugestões, críticas construtivas e propostas de melhoria.
               </p>
             </div>
           </div>
